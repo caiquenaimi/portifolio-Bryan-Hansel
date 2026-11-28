@@ -40,7 +40,8 @@ export function Freelas() {
   useEffect(() => {
     const controls = animate(
       x,
-      [0, -freelaImages.length * 350],
+      // -50% = exatamente uma cópia (o espaçamento é margem em cada card), então o reinício é invisível
+      ["0%", "-50%"],
       {
         ease: "linear",
         duration: 40,
@@ -89,12 +90,12 @@ export function Freelas() {
         <div className="relative flex overflow-hidden py-4">
           <motion.div
             style={{ x }}
-            className="flex gap-4 md:gap-8 flex-nowrap w-max"
+            className="flex flex-nowrap w-max"
           >
             {duplicatedImages.map((src, index) => (
               <div
                 key={index}
-                className="relative h-[300px] md:h-[400px] w-[250px] md:w-[350px] flex-shrink-0 overflow-hidden rounded-xl border border-white/10 group bg-neutral-900"
+                className="relative h-[300px] md:h-[400px] w-[250px] md:w-[350px] mr-4 md:mr-8 flex-shrink-0 overflow-hidden rounded-xl border border-white/10 group bg-neutral-900"
               >
                 <Image
                   src={src}
