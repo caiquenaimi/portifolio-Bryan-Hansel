@@ -1,7 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, Zap, GitBranch, PenTool, Layout, Layers, Users, MousePointer2 } from "lucide-react";
+import {
+  Sparkles, Zap, GitBranch, PenTool, Layout, Layers, Users, MousePointer2,
+  Palette, Building2, Instagram, Printer, Presentation, Camera, BookOpen,
+} from "lucide-react";
 
 /* ===== Inteligência Artificial ===== */
 const aiSkills = [
@@ -24,38 +27,49 @@ const strategicSkills = [
 ];
 
 /* ===== Design & Comunicação Visual ===== */
+// span: posição no bento (mobile 2 col / md 3 col / lg 4 col)
 const creativeSkills = [
   {
     title: "Identidade Visual Completa",
     desc: "Construção de sistemas visuais consistentes, funcionais e escaláveis.",
+    icon: Palette,
+    span: "col-span-2 md:row-span-2 min-h-[220px]",
   },
   {
     title: "Design Institucional",
     desc: "Comunicação visual alinhada à estratégia e posicionamento da marca.",
+    icon: Building2,
+    span: "",
   },
   {
     title: "Design para Mídias Sociais",
     desc: "Conteúdo visual estratégico para presença digital contínua.",
+    icon: Instagram,
+    span: "",
   },
   {
     title: "Materiais Impressos",
     desc: "Peças gráficas pensadas para impacto, clareza e acabamento.",
+    icon: Printer,
+    span: "",
   },
   {
     title: "Materiais Digitais",
     desc: "Apresentações, PDFs e assets digitais com foco em comunicação.",
+    icon: Presentation,
+    span: "",
   },
   {
-    title: "Direção de Imagem",
-    desc: "Orientação estética e narrativa para fotos e campanhas.",
-  },
-  {
-    title: "Fotografia Institucional",
-    desc: "Imagem corporativa profissional alinhada à identidade da marca.",
+    title: "Direção de Imagem & Fotografia",
+    desc: "Orientação estética para campanhas e fotografia institucional alinhada à marca.",
+    icon: Camera,
+    span: "col-span-2 md:col-span-1 lg:col-span-2",
   },
   {
     title: "Design Editorial",
     desc: "Organização de conteúdo com hierarquia, ritmo e leitura fluida.",
+    icon: BookOpen,
+    span: "col-span-2 md:col-span-3 lg:col-span-2",
   },
 ];
 
@@ -102,7 +116,7 @@ export function Skills() {
                 <motion.div
                   key={index}
                   whileHover={{ y: -5 }}
-                  className="p-8 bg-background border border-border rounded-2xl hover:border-accent/50 transition-all group"
+                  className="p-8 bg-background/50 border border-border rounded-2xl hover:border-accent/50 transition-all group"
                 >
                   <skill.icon className="w-10 h-10 text-accent mb-6 group-hover:scale-110 transition-transform" />
                   <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-3">{skill.name}</h3>
@@ -120,7 +134,7 @@ export function Skills() {
                 <motion.div
                   key={skill}
                   whileHover={{ scale: 1.05, backgroundColor: "var(--accent)" }}
-                  className="px-5 py-3 sm:px-6 sm:py-4 border border-border bg-background text-foreground font-[family-name:var(--font-heading)] text-lg sm:text-xl md:text-2xl font-bold transition-colors hover:text-accent-foreground"
+                  className="px-5 py-3 sm:px-6 sm:py-4 border border-border bg-background/50 text-foreground font-[family-name:var(--font-heading)] text-lg sm:text-xl md:text-2xl font-bold transition-colors hover:text-accent-foreground"
                 >
                   {skill}
                 </motion.div>
@@ -131,20 +145,43 @@ export function Skills() {
           {/* Design & Comunicação Visual */}
           <div className="space-y-8">
             <h3 className="text-sm tracking-widest uppercase text-muted-foreground">Design & Comunicação Visual</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {creativeSkills.map((skill, index) => (
-                <motion.div
-                  key={skill.title}
-                  whileHover={{ y: -8 }}
-                  className="group relative aspect-square border border-border p-4 sm:p-5 lg:p-6 flex flex-col justify-end overflow-hidden bg-gradient-to-br from-background to-secondary"
-                >
-                  <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "4px 4px" }} />
-                  <div className="absolute inset-0 bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative z-10 font-[family-name:var(--font-heading)] text-base sm:text-lg md:text-xl font-bold group-hover:text-accent-foreground transition-colors">{skill.title}</span>
-                  <p className="relative z-10 text-xs text-muted-foreground mt-2 leading-snug line-clamp-3 sm:line-clamp-none group-hover:text-accent-foreground/80 transition-colors">{skill.desc}</p>
-                  <span className="relative z-10 text-xs text-muted-foreground mt-4 group-hover:text-accent-foreground/60 transition-colors">{String(index + 1).padStart(2, "0")}</span>
-                </motion.div>
-              ))}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:auto-rows-[minmax(180px,auto)] gap-3 md:gap-4">
+              {creativeSkills.map((skill, index) => {
+                const featured = index === 0;
+                return (
+                  <motion.div
+                    key={skill.title}
+                    whileHover={{ y: -5 }}
+                    className={`group rounded-2xl p-5 md:p-6 flex flex-col justify-between gap-6 transition-colors ${skill.span} ${
+                      featured
+                        ? "bg-accent text-accent-foreground"
+                        : "bg-background/50 border border-border hover:border-accent/50"
+                    }`}
+                  >
+                    <skill.icon
+                      className={`${featured ? "w-10 h-10 md:w-12 md:h-12" : "w-7 h-7 text-accent"} group-hover:scale-110 transition-transform`}
+                    />
+                    <div>
+                      <h4
+                        className={`font-[family-name:var(--font-heading)] font-bold leading-tight ${
+                          featured ? "text-2xl md:text-4xl" : "text-base md:text-lg"
+                        }`}
+                      >
+                        {skill.title}
+                      </h4>
+                      <p
+                        className={`mt-2 leading-snug ${
+                          featured
+                            ? "text-sm md:text-base text-accent-foreground/80"
+                            : "hidden md:block text-xs text-muted-foreground"
+                        }`}
+                      >
+                        {skill.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
 
